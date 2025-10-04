@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps for WeasyPrint (optional PDF)
+RUN apt-get update && apt-get install -y     libpango-1.0-0 libpangoft2-1.0-0 libpangoft2-1.0-0 libffi8 libjpeg62-turbo     && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src ./src
+COPY .env.example ./.env
+
+ENV PYTHONPATH=/app
+ENV HOST=0.0.0.0 PORT=8080
+
+# default: run stdio server under a simple shim so container stays up for HTTP health checks
+CMD ["python", "-m", "src.mcp_server"]

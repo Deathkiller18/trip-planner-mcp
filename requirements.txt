@@ -1,0 +1,13 @@
+google-adk>=0.4.0
+vertexai>=1.66.0
+google-cloud-aiplatform>=1.66.0
+google-auth>=2.34.0
+requests>=2.32.3
+pydantic>=2.8.2
+python-dotenv>=1.0.1
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+mcp>=1.2.0
+weasyprint>=62.3
+langchain>=0.2.16
+langchain-google-vertexai>=2.0.5
